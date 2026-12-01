@@ -167,6 +167,7 @@ body.quick .cap { transition-duration: .15s; }
 // `heart` is the colour of the heart in that site's footer; it tints the spotlight behind its slide.
 // `heart` can also be a list of up to three colours, bottom to top, for a gradient glow.
 // `video` is an optional looping clip shown instead of the still; it plays only while centred.
+// `speed` plays the clip faster (2 = double speed).
 // `intro` makes the clip play once from the top each time the slide arrives (a site's opening animation) instead of looping.
 const PROJECTS = [
   { id: "calendai", kind: "tool", name: "calendAI", url: "https://calendai.ca", heart: "#a855f7", cap: "plans, from a screenshot", shot: "shots/calendai.png" },
@@ -176,7 +177,7 @@ const PROJECTS = [
   { id: "pgcharters", kind: "page", name: "PG Charters", heart: "#c6a568", cap: "private jets, on request", shot: "shots/pgcharters.png" },
   { id: "atlas", kind: "page", name: "Atlas", heart: "#7dd3fc", cap: "chauffeurs, compared", shot: "shots/atlas.png" },
   { id: "kadconsulting", kind: "page", name: "KAD Consulting", url: "https://kadconsultingservices.com", heart: "#9ca3af", cap: "taxes, handled", shot: "shots/kadconsulting.png" },
-  { id: "makeachangehomes", kind: "page", name: "Make a Change Homes", url: "https://makeachangehomes.ca", heart: "#ffffff", cap: "a website build", shot: "shots/makeachangehomes.png", video: "shots/makeachangehomes.mp4", intro: true },
+  { id: "makeachangehomes", kind: "page", name: "Make a Change Homes", url: "https://makeachangehomes.ca", heart: "#ffffff", cap: "a website build", shot: "shots/makeachangehomes.png", video: "shots/makeachangehomes.mp4", intro: true, speed: 2.5 },
   { id: "statusofai", kind: "page", name: "status of ai", url: "https://statusofai.vercel.app", heart: "#facc15", cap: "can ai do it yet?", shot: "shots/statusofai.png", video: "shots/statusofai.mp4" },
   { id: "dmphotos", kind: "page", name: "dmphotos", url: "https://dmphotos.ca", heart: ["#232833", "#566074", "#a4adbf"], cap: "photographs", shot: "shots/dmphotos.png" }
 ];
@@ -202,6 +203,7 @@ function makeSlide(p, i) {
     // a short muted clip of the live site; falls back to the still if the clip can't play
     const v = document.createElement("video");
     Object.assign(v, { muted: true, loop: !p.intro, playsInline: true, preload: "auto" });
+    if (p.speed) { v.defaultPlaybackRate = p.speed; v.playbackRate = p.speed; v.addEventListener("loadedmetadata", () => { v.playbackRate = p.speed; }); }
     if (p.shot && !p.intro) v.poster = p.shot;
     v.setAttribute("aria-label", p.name);
     v.src = p.video;
