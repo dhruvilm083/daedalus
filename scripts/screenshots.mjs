@@ -2,6 +2,7 @@
 // Sites with `clip` also get a short looping video, shots/<id>.mp4 (needs ffmpeg).
 // With `intro`, the clip starts at first paint instead of after load, to catch the site's opening animation.
 // calendAI and Scrapify sit behind sign-in, so their shots are made by hand from a local copy with a mock account.
+// Taro Teddy needs Google sign-in, so its shot was taken by hand in Chrome with the name, classes and Spotify owner swapped in the page.
 // Atlas is shot at its "How it works" section rather than the top of the page.
 // NATO CUAS needs a data folder, so it is fed a made-up one from scripts/fake-cuas.mjs and caught mid-replay.
 import { execFileSync } from "node:child_process";
