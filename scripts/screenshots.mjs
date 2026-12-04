@@ -4,6 +4,7 @@
 // calendAI and Scrapify sit behind sign-in, so their shots are made by hand from a local copy with a mock account.
 // Taro Teddy needs Google sign-in, so its shot was taken by hand in Chrome with the name, classes and Spotify owner swapped in the page.
 // Atlas is shot at its "How it works" section rather than the top of the page.
+// Grainfall is a falling-sand simulation, so it runs a few seconds before the still is taken.
 // NATO CUAS needs a data folder, so it is fed a made-up one from scripts/fake-cuas.mjs and caught mid-replay.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -19,6 +20,8 @@ const SITES = {
   makeachangehomes: { url: "https://makeachangehomes.ca", clip: 4.5, intro: true },
   atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i },
   kadconsulting: { url: "https://kadconsultingservices.com" },
+  eboxsave: { url: "https://eboxsave.ca" },
+  grainfall: { url: "https://grainfall-3kf.pages.dev", settle: 6 },
 };
 
 const isLight = (page) =>
@@ -38,6 +41,8 @@ for (const [id, site] of Object.entries(SITES)) {
     // some sites never go network-idle (analytics, chat widgets), so fall back to the load event
     await page.goto(site.url, { waitUntil: "networkidle", timeout: 45000 }).catch(() => page.goto(site.url, { waitUntil: "load", timeout: 60000 }));
     await page.waitForTimeout(2500);
+    // let a live simulation run a while so the scene has moved on from its first frame
+    if (site.settle) await page.waitForTimeout(site.settle * 1000);
     // let an opening animation finish before the still is taken
     if (site.intro) await page.waitForTimeout(site.clip * 1000);
     if (site.dark && (await isLight(page))) {
