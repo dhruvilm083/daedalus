@@ -56,7 +56,7 @@ a { color: inherit; text-decoration: none; }
 .word { font-weight: 600; letter-spacing: -0.01em; }
 .muted { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* ---------- tools | pages ---------- */
+/* ---------- tools | pages | games ---------- */
 .tabs { display: flex; justify-content: center; gap: 28px; margin: 0 0 28px; }
 .tabs button {
   font: inherit; font-size: 16px; font-weight: 500; color: var(--muted); background: none; border: 0; padding: 4px 2px; cursor: pointer;
@@ -151,6 +151,7 @@ body.quick .cap { transition-duration: .15s; }
   <nav class="tabs" role="tablist" aria-label="Project type">
     <button role="tab" id="tab-tools" data-kind="tool" aria-selected="true">tools</button>
     <button role="tab" id="tab-pages" data-kind="page" aria-selected="false">pages</button>
+    <button role="tab" id="tab-games" data-kind="game" aria-selected="false">games</button>
   </nav>
   <div class="track" id="track"></div>
   <p class="cap" id="cap" aria-live="polite"></p>
@@ -163,13 +164,14 @@ body.quick .cap { transition-duration: .15s; }
 
 <script>
 // One entry per project. Leave `url` empty for one that hasn't launched.
-// `kind` is "tool" or "page": which tab it sits under.
+// `kind` is "tool", "page" or "game": which tab it sits under.
 // `heart` is the colour of the heart in that site's footer; it tints the spotlight behind its slide.
 // `heart` can also be a list of up to three colours, bottom to top, for a gradient glow.
 // `video` is an optional looping clip shown instead of the still; it plays only while centred.
 // `speed` plays the clip faster (2 = double speed).
 // `intro` makes the clip play once from the top each time the slide arrives (a site's opening animation) instead of looping.
 const PROJECTS = [
+  { id: "labyrinth", kind: "game", name: "Labyrinth", heart: "#ff2e97", cap: "capture the artifact", shot: "shots/labyrinth.jpg" },
   { id: "calendai", kind: "tool", name: "calendAI", url: "https://calendai.ca", heart: "#a855f7", cap: "plans, from a screenshot", shot: "shots/calendai.png" },
   { id: "scrapify", kind: "tool", name: "Scrapify", url: "https://scrapify-akdm.vercel.app", heart: "#4ade80", cap: "job alerts, by text", shot: "shots/scrapify.png" },
   { id: "washtag", kind: "tool", name: "Washtag", url: "https://washtag.app", heart: "#2563eb", cap: "laundry day, planned", shot: "shots/washtag.png" },
@@ -224,12 +226,13 @@ function build(kind) {
   n = list.length;
   // the ring repeats the set until it has at least 7 slides, so slides wrap around well off screen
   // (with only 3 or 4 a slide had to jump from one visible side to the other: the ghost)
-  m = n * Math.ceil(7 / n);
+  // a tab with a single slide just shows it on its own: no ring of copies, no autoplay
+  m = n === 1 ? 1 : n * Math.ceil(7 / n);
   slides = Array.from({ length: m }, (_, i) => makeSlide(list[i % n], i));
   track.replaceChildren(...slides);
   prevOffset = new Array(m).fill(null);
   cur = 0;
-  count.textContent = n + (kind === "tool" ? " tools" : " pages");
+  count.textContent = n + " " + kind + (n === 1 ? "" : "s");
   tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.kind === kind)));
 }
 
@@ -270,7 +273,7 @@ function go(i) { setQuick(true); cur = ((i % m) + m) % m; render(); restart(); }
 // autoplay, paused while hovering or focused inside the lightbox
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let timer = null, held = false;
-function restart() { clearInterval(timer); if (!reduce && !held) timer = setInterval(() => { setQuick(false); cur = (cur + 1) % m; render(); }, 4500); }
+function restart() { clearInterval(timer); if (!reduce && !held && m > 1) timer = setInterval(() => { setQuick(false); cur = (cur + 1) % m; render(); }, 4500); }
 track.addEventListener("mouseenter", () => { held = true; restart(); });
 track.addEventListener("mouseleave", () => { held = false; restart(); });
 document.addEventListener("visibilitychange", () => { held = document.hidden; restart(); });
@@ -319,12 +322,13 @@ function show(kind) {
   restart();
 }
 
-// tools | pages: the old slides sink away quickly, then the new set rises in from the centre like on load
-let kind = location.hash === "#pages" ? "page" : "tool", switching = null;
+// tools | pages | games: the old slides sink away quickly, then the new set rises in from the centre like on load
+const KINDS = { "#tools": "tool", "#pages": "page", "#games": "game" };
+let kind = KINDS[location.hash] || "tool", switching = null;
 tabs.forEach((t) => t.addEventListener("click", () => {
   if (t.dataset.kind === kind) return;
   kind = t.dataset.kind;
-  history.replaceState(null, "", kind === "page" ? "#pages" : "#tools");
+  history.replaceState(null, "", "#" + kind + "s");
   tabs.forEach((b) => b.setAttribute("aria-selected", String(b === t)));
   clearTimeout(switching);
   track.classList.add("swap", "fast");
