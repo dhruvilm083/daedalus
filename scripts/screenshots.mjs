@@ -22,6 +22,7 @@ const SITES = {
   kadconsulting: { url: "https://kadconsultingservices.com" },
   eboxsave: { url: "https://eboxsave.ca" },
   grainfall: { url: "https://grainfall-3kf.pages.dev", settle: 6 },
+  gravitational: { url: "https://gravitationalchoreographies.pages.dev", settle: 6 },
 };
 
 const isLight = (page) =>
