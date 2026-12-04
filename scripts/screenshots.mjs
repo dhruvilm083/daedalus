@@ -19,6 +19,7 @@ const SITES = {
   makeachangehomes: { url: "https://makeachangehomes.ca", clip: 4.5, intro: true },
   atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i },
   kadconsulting: { url: "https://kadconsultingservices.com" },
+  eboxsave: { url: "https://eboxsave.ca" },
 };
 
 const isLight = (page) =>
