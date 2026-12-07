@@ -11,13 +11,11 @@
   },
   "washtag": {
     "title": "Washtag",
-    "description": "Washtag is a laundry planner for iPhone. It sorts the basket into batches and tells you what goes in the washer and dryer, and when, for your own machines, including washer-dryer combos.",
+    "description": "Washtag is a free laundry planner that runs in your phone’s browser. It sorts the basket into batches and tells you what goes in the washer and dryer, and when, for your own machines, including washer-dryer combos.",
     "credit": "©2026 made with 💙 by daedalus"
   },
   "natocuas": {
-    "title": "cuas_",
-    "description": "",
-    "credit": ""
+    "error": "locator.setInputFiles: Timeout 30000ms exceeded."
   },
   "makeachangehomes": {
     "title": "Make A Change Homes (MACH) | Calgary Home & Commercial Contractor",
@@ -35,8 +33,8 @@
     "credit": "© 2026 KAD Consulting Services. All rights reserved. made with 🩶 by daedalus"
   },
   "eboxsave": {
-    "title": "$25 Off EBOX: Promo Code HJ1251 (Verified Dec 2026)",
-    "description": "Get $25 off EBOX Internet with promo code HJ1251. Enter the referral code when you order online or by phone and EBOX credits $25 to your bill. Quebec and Ontario. Copy in one tap.",
+    "title": "EBOX Promo Code HJ1251: $25 Off (Verified Dec 2026)",
+    "description": "EBOX promo code HJ1251 gets you $25 off EBOX Internet. Enter it in the referral code box when you order online or by phone. Working December 2026 in Quebec and Ontario. Copy in one tap.",
     "credit": "Made with 🤎 by daedalus"
   },
   "grainfall": {
