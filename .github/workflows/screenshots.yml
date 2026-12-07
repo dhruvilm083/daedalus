@@ -2,6 +2,11 @@ name: Screenshots
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated site ids to shoot (blank = all)"
+        required: false
+        default: ""
   schedule:
     - cron: "0 9 * * 1"
 
@@ -19,6 +24,8 @@ jobs:
       - run: npm install --no-save playwright@1.47.2 && npx playwright install --with-deps chromium
       - run: sudo apt-get install -y ffmpeg || true
       - run: node scripts/screenshots.mjs
+        env:
+          ONLY: ${{ inputs.only }}
       - name: Commit changed screenshots
         run: |
           git config user.name "github-actions[bot]"
