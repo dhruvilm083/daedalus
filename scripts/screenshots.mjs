@@ -2,8 +2,8 @@
 // Sites with `clip` also get a short looping video, shots/<id>.mp4 (needs ffmpeg).
 // With `intro`, the clip starts at first paint instead of after load, to catch the site's opening animation.
 // calendAI and Scrapify sit behind sign-in, so their shots are made by hand from a local copy with a mock account.
-// Taro Teddy needs Google sign-in, so its shot was taken by hand in Chrome with the name, classes and Spotify owner swapped in the page.
-// Atlas is shot at its "How it works" section rather than the top of the page.
+// Taro Teddy needs Google sign-in, so its shot was taken by hand in Chrome (music panel on its lofi beats playlist) with the name and classes swapped in the page.
+// Atlas is shot at its "How it works" section rather than the top of the page. Atlas and KAD are shot in their night themes.
 // Grainfall is a falling-sand simulation, so it runs a few seconds before the still is taken.
 // Kerr Horizon (m83) is a black hole player; if it opens on a start screen, its start button is pressed first.
 // ONLY=id1,id2 limits a run to those sites and keeps the rest of report.json.
@@ -20,8 +20,8 @@ const SITES = {
   washtag: { url: "https://washtag.app", dark: true },
   natocuas: { url: "https://nato-cuas.vercel.app", fakeData: true },
   makeachangehomes: { url: "https://makeachangehomes.ca", clip: 4.5, intro: true },
-  atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i },
-  kadconsulting: { url: "https://kadconsultingservices.com" },
+  atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i, dark: true },
+  kadconsulting: { url: "https://kadconsultingservices.com", dark: true },
   eboxsave: { url: "https://eboxsave.ca" },
   grainfall: { url: "https://grainfall-3kf.pages.dev", settle: 6, clip: 8, intro: true },
   gravitational: { url: "https://gravitationalchoreographies.pages.dev", settle: 6, clip: 8, intro: true },
