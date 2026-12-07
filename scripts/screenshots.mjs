@@ -18,7 +18,7 @@ const SITES = {
   statusofai: { url: "https://statusofai.daedalus.productions", clip: 8 },
   dmphotos: { url: "https://dmphotos.ca", dark: true },
   washtag: { url: "https://washtag.app", dark: true },
-  natocuas: { url: "https://nato-cuas.vercel.app", fakeData: true },
+  natocuas: { url: "https://nato.daedalus.productions", fakeData: true },
   makeachangehomes: { url: "https://makeachangehomes.ca", clip: 4.5, intro: true },
   atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i, dark: true },
   kadconsulting: { url: "https://kadconsultingservices.com", dark: true },
