@@ -20,7 +20,7 @@ const SITES = {
   washtag: { url: "https://washtag.daedalus.productions", dark: true },
   natocuas: { url: "https://nato.daedalus.productions", fakeData: true },
   makeachangehomes: { url: "https://makeachangehomes.ca", clip: 4.5, intro: true },
-  atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i, dark: true },
+  atlas: { url: "https://ridewithatlas.com", section: /how it works/i, dark: true },
   kadconsulting: { url: "https://kadconsultingservices.com", dark: true },
   eboxsave: { url: "https://eboxsave.ca" },
   grainfall: { url: "https://grainfall.daedalus.productions", settle: 6, clip: 8, intro: true },
