@@ -25,7 +25,7 @@ const SITES = {
   eboxsave: { url: "https://eboxsave.ca" },
   grainfall: { url: "https://grainfall.daedalus.productions", settle: 6, clip: 8, intro: true },
   gravitational: { url: "https://orbits.daedalus.productions", settle: 6, clip: 8, intro: true },
-  m83: { url: "https://m083.vercel.app", settle: 8, start: true },
+  m83: { url: "https://m83.daedalus.productions", settle: 8, start: true },
 };
 
 const isLight = (page) =>
