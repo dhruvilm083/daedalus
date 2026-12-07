@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { chromium } from "playwright";
 
 const SITES = {
-  statusofai: { url: "https://statusofai.vercel.app", clip: 8 },
+  statusofai: { url: "https://statusofai.daedalus.productions", clip: 8 },
   dmphotos: { url: "https://dmphotos.ca", dark: true },
   washtag: { url: "https://washtag.app", dark: true },
   natocuas: { url: "https://nato-cuas.vercel.app", fakeData: true },
