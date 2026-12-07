@@ -16,4 +16,4 @@ Projects live in the `PROJECTS` array near the bottom of `index.html`: name, url
 
 Live at https://daedalus.productions
 
-Import this repository at vercel.com/new. Framework preset: Other. No build command, output directory is the repo root. Every push to `main` redeploys.
+Hosted on Cloudflare Pages (project `daedalusproductions`, Git-connected). Framework preset: None. No build command, output directory is the repo root. Every push to `main` redeploys to daedalus.productions.
