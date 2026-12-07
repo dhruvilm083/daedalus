@@ -3,11 +3,11 @@
 // With `intro`, the clip starts at first paint instead of after load, to catch the site's opening animation.
 // calendAI and Scrapify sit behind sign-in, so their shots are made by hand from a local copy with a mock account.
 // Taro Teddy needs Google sign-in, so its shot was taken by hand in Chrome with the name, classes and Spotify owner swapped in the page.
-// Atlas is shot at its "How it works" section rather than the top of the page.
+// Atlas is shot at its "How it works" section rather than the top of the page. Atlas and KAD are shot in their night themes.
 // Grainfall is a falling-sand simulation, so it runs a few seconds before the still is taken.
 // NATO CUAS needs a data folder, so it is fed a made-up one from scripts/fake-cuas.mjs and caught mid-replay.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -18,8 +18,8 @@ const SITES = {
   washtag: { url: "https://washtag.app", dark: true },
   natocuas: { url: "https://nato-cuas.vercel.app", fakeData: true },
   makeachangehomes: { url: "https://makeachangehomes.ca", clip: 4.5, intro: true },
-  atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i },
-  kadconsulting: { url: "https://kadconsultingservices.com" },
+  atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i, dark: true },
+  kadconsulting: { url: "https://kadconsultingservices.com", dark: true },
   eboxsave: { url: "https://eboxsave.ca" },
   grainfall: { url: "https://grainfall-3kf.pages.dev", settle: 6 },
   gravitational: { url: "https://gravitationalchoreographies.pages.dev", settle: 6 },
@@ -33,9 +33,12 @@ const isLight = (page) =>
     return 0.2126 * r + 0.7152 * g + 0.0722 * b > 128;
   });
 
-const report = {};
+// ONLY=atlas,kadconsulting reshoots just those sites and leaves the rest untouched
+const only = (process.env.ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
+const report = only.length ? JSON.parse(readFileSync("shots/report.json", "utf8")) : {};
 const browser = await chromium.launch();
 for (const [id, site] of Object.entries(SITES)) {
+  if (only.length && !only.includes(id)) continue;
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: site.dark ? "dark" : "light" });
   const page = await context.newPage();
   try {
