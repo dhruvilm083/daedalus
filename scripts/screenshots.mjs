@@ -23,8 +23,8 @@ const SITES = {
   atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i, dark: true },
   kadconsulting: { url: "https://kadconsultingservices.com", dark: true },
   eboxsave: { url: "https://eboxsave.ca" },
-  grainfall: { url: "https://grainfall-3kf.pages.dev", settle: 6, clip: 8, intro: true },
-  gravitational: { url: "https://gravitationalchoreographies.pages.dev", settle: 6, clip: 8, intro: true },
+  grainfall: { url: "https://grainfall.daedalus.productions", settle: 6, clip: 8, intro: true },
+  gravitational: { url: "https://orbits.daedalus.productions", settle: 6, clip: 8, intro: true },
   m83: { url: "https://m083.vercel.app", settle: 8, start: true },
 };
 
