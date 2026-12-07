@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Comma-separated site ids to reshoot (blank = all)"
+        description: "Comma-separated site ids to shoot (blank = all)"
         required: false
         default: ""
   schedule:

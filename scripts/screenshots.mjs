@@ -5,9 +5,11 @@
 // Taro Teddy needs Google sign-in, so its shot was taken by hand in Chrome (music panel on its lofi beats playlist) with the name and classes swapped in the page.
 // Atlas is shot at its "How it works" section rather than the top of the page. Atlas and KAD are shot in their night themes.
 // Grainfall is a falling-sand simulation, so it runs a few seconds before the still is taken.
+// Kerr Horizon (m83) is a black hole player; if it opens on a start screen, its start button is pressed first.
+// ONLY=id1,id2 limits a run to those sites and keeps the rest of report.json.
 // NATO CUAS needs a data folder, so it is fed a made-up one from scripts/fake-cuas.mjs and caught mid-replay.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -21,8 +23,9 @@ const SITES = {
   atlas: { url: "https://atlas-pgcharters.vercel.app", section: /how it works/i, dark: true },
   kadconsulting: { url: "https://kadconsultingservices.com", dark: true },
   eboxsave: { url: "https://eboxsave.ca" },
-  grainfall: { url: "https://grainfall-3kf.pages.dev", settle: 6 },
-  gravitational: { url: "https://gravitationalchoreographies.pages.dev", settle: 6 },
+  grainfall: { url: "https://grainfall-3kf.pages.dev", settle: 6, clip: 8, intro: true },
+  gravitational: { url: "https://gravitationalchoreographies.pages.dev", settle: 6, clip: 8, intro: true },
+  m83: { url: "https://m083.vercel.app", settle: 8, start: true },
 };
 
 const isLight = (page) =>
@@ -33,18 +36,23 @@ const isLight = (page) =>
     return 0.2126 * r + 0.7152 * g + 0.0722 * b > 128;
   });
 
-// ONLY=atlas,kadconsulting reshoots just those sites and leaves the rest untouched
-const only = (process.env.ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
-const report = only.length ? JSON.parse(readFileSync("shots/report.json", "utf8")) : {};
+const only = process.env.ONLY ? process.env.ONLY.split(",").map((s) => s.trim()).filter(Boolean) : null;
+const report = only && existsSync("shots/report.json") ? JSON.parse(readFileSync("shots/report.json", "utf8")) : {};
 const browser = await chromium.launch();
 for (const [id, site] of Object.entries(SITES)) {
-  if (only.length && !only.includes(id)) continue;
+  if (only && !only.includes(id)) continue;
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: site.dark ? "dark" : "light" });
   const page = await context.newPage();
   try {
     // some sites never go network-idle (analytics, chat widgets), so fall back to the load event
     await page.goto(site.url, { waitUntil: "networkidle", timeout: 45000 }).catch(() => page.goto(site.url, { waitUntil: "load", timeout: 60000 }));
     await page.waitForTimeout(2500);
+    if (site.start) {
+      // what the page offers on arrival, so a start screen is visible in the logs
+      console.log("buttons", id, JSON.stringify(await page.locator("button, [role=button], a").evaluateAll((els) => els.slice(0, 30).map((e) => (e.getAttribute("aria-label") || e.textContent || "").trim().slice(0, 40)))));
+      const go = page.getByRole("button", { name: /begin|start|enter|play|launch|explore|listen|continue/i }).first();
+      if (await go.count()) { await go.click().catch(() => {}); console.log("pressed start", id); }
+    }
     // let a live simulation run a while so the scene has moved on from its first frame
     if (site.settle) await page.waitForTimeout(site.settle * 1000);
     // let an opening animation finish before the still is taken
